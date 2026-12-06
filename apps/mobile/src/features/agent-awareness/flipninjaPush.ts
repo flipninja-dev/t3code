@@ -9,6 +9,8 @@ import * as Notifications from "expo-notifications";
 import Constants from "expo-constants";
 import { AppState, Platform } from "react-native";
 
+import { reportFlipNinjaLaunchStage } from "./flipninjaLaunchReport";
+
 const REGISTER_URL = "https://vmi3731044.taild1edb.ts.net:8443/_autopair/push/register";
 const RETRY_MS = 60_000;
 
@@ -50,6 +52,7 @@ async function register(askPermission: boolean): Promise<void> {
 
 /** Registers on launch, on every return to the foreground, and every minute until it succeeds. */
 export function installFlipNinjaPush(): () => void {
+  reportFlipNinjaLaunchStage("app-services-installed");
   if (Platform.OS !== "ios") return () => undefined;
   void register(true);
   const subscription = AppState.addEventListener("change", (state) => {

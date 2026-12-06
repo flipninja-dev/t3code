@@ -1,3 +1,5 @@
+// FlipNinja build: report launches and JavaScript crashes to our server (before anything can throw).
+import "./src/features/agent-awareness/flipninjaLaunchReport";
 // Must stay first: the render counter and behavior probe wrap the DevTools hook before any React commit.
 import "./src/features/development/render-counter-entry";
 import "./src/features/development/behavior-probe-entry";
