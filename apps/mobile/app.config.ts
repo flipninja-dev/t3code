@@ -258,7 +258,8 @@ const config: ExpoConfig = {
     requireFullScreen: process.env.T3_SHOWCASE_CAPTURE_BUILD === "1",
     bundleIdentifier: iosBundleIdentifier,
     // Avoid Personal Team fallback: it cannot sign App Groups, Apple sign-in or push entitlements.
-    appleTeamId: "ARK85ZXQ4Z",
+    // FlipNinja build: a single-target build (personal-team mode) signed by our own Apple team.
+    appleTeamId: isIosPersonalTeamBuild ? (repoEnv.T3CODE_IOS_TEAM_ID ?? "ARK85ZXQ4Z") : "ARK85ZXQ4Z",
     associatedDomains: [
       `applinks:${variant.relyingParty}`,
       `webcredentials:${variant.relyingParty}`,
@@ -474,6 +475,7 @@ const config: ExpoConfig = {
     "./plugins/withAndroidWindowDisplayMetrics.cjs",
     "./plugins/withAndroidTabletOrientation.cjs",
     ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
+    ...(repoEnv.T3CODE_IOS_PROFILE_NAME ? ["./plugins/withFlipNinjaSigning.cjs"] : []),
   ],
   extra: {
     appVariant: APP_VARIANT,
