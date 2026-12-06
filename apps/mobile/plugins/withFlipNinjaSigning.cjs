@@ -16,7 +16,8 @@ module.exports = function withFlipNinjaSigning(config) {
       settings.CODE_SIGN_STYLE = "Manual";
       settings.DEVELOPMENT_TEAM = teamId;
       settings.CODE_SIGN_IDENTITY = '"Apple Distribution"';
-      settings["CODE_SIGN_IDENTITY[sdk=iphoneos*]"] = '"Apple Distribution"';
+      // Keys with brackets are stored quoted in project.pbxproj.
+      settings['"CODE_SIGN_IDENTITY[sdk=iphoneos*]"'] = '"Apple Distribution"';
       settings.PROVISIONING_PROFILE_SPECIFIER = `"${profile}"`;
     }
     return modConfig;
