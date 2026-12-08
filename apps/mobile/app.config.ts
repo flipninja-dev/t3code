@@ -90,12 +90,17 @@ const VARIANT_CONFIG = {
   },
   production: {
     // Owner's private build: its own name and link scheme, so it sits beside the App Store app.
-    appName: "T3 Private",
+    appName: "Code Private",
     scheme: "t3private",
     iosBundleIdentifier: "com.t3tools.t3code",
     androidPackage: "com.t3tools.t3code",
     relyingParty: "clerk.t3.codes",
-    assets: RELEASE_ASSETS,
+    // Purple icon (make-private-icon.py) so it stands apart from the black App Store T3 icon.
+    assets: {
+      ...RELEASE_ASSETS,
+      appIcon: "./assets/private/code-private-1024.png",
+      iosIcon: "./assets/private/code-private-1024.png",
+    },
   },
 } as const;
 
