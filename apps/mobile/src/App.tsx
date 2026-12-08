@@ -38,7 +38,6 @@ import {
   installAgentNotificationNavigation,
   setAgentNotificationPathname,
 } from "./features/agent-awareness/notificationNavigation";
-import { installFlipNinjaPush } from "./features/agent-awareness/flipninjaPush";
 import {
   installAppShortcuts,
   republishAppShortcuts,
@@ -223,7 +222,6 @@ const appServiceDisposers = [
   installComposerAttachmentUploads(),
   startIncomingShareInbox(),
   installAgentNotificationNavigation(linkToAppPath),
-  installFlipNinjaPush(),
   installAppShortcuts(linkToAppPath),
   installAppUpdateChecks(),
   installShowcaseCapture(rootPathnameFromState),

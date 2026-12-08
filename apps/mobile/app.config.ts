@@ -89,8 +89,9 @@ const VARIANT_CONFIG = {
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "T3 Code",
-    scheme: "t3code",
+    // Owner's private build: its own name and link scheme, so it sits beside the App Store app.
+    appName: "T3 Private",
+    scheme: "t3private",
     iosBundleIdentifier: "com.t3tools.t3code",
     androidPackage: "com.t3tools.t3code",
     relyingParty: "clerk.t3.codes",
