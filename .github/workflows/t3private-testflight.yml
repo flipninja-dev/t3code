@@ -75,6 +75,13 @@ jobs:
           echo "WS=$WS" >> "$GITHUB_ENV"
           echo "SCHEME=${WS%.xcworkspace}" >> "$GITHUB_ENV"
 
+      # TestFlight needs a higher build number every upload; Expo writes a fixed "1".
+      - name: Set the build number to this run's number
+        working-directory: apps/mobile/ios
+        run: |
+          /usr/libexec/PlistBuddy -c "Set :CFBundleVersion $GITHUB_RUN_NUMBER" "$SCHEME/Info.plist"
+          /usr/libexec/PlistBuddy -c "Print :CFBundleVersion" "$SCHEME/Info.plist"
+
       - name: Archive
         working-directory: apps/mobile/ios
         run: |
