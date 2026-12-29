@@ -274,7 +274,9 @@ const config: ExpoConfig = {
       `applinks:${HOSTED_APP_HOST}`,
     ],
     entitlements: {
-      "keychain-access-groups": [`$(AppIdentifierPrefix)${variant.iosBundleIdentifier}`],
+      // Its own group: with T3's shared name, two of our team's T3 apps on one phone read and wrote each other's
+      // saved connections (T3 Clever opened on T3 Private's, 29 Dec 2026).
+      "keychain-access-groups": [`$(AppIdentifierPrefix)${iosBundleIdentifier}`],
     },
     infoPlist: {
       UISupportedInterfaceOrientations: [
