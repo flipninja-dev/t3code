@@ -89,12 +89,17 @@ const VARIANT_CONFIG = {
     assets: PREVIEW_ASSETS,
   },
   production: {
-    appName: "T3 Code",
-    scheme: "t3code",
+    // Clever's own build: its own name, link scheme and icon, so it sits beside the App Store app.
+    appName: "T3 Clever",
+    scheme: "t3clever",
     iosBundleIdentifier: "com.t3tools.t3code",
     androidPackage: "com.t3tools.t3code",
     relyingParty: "clerk.t3.codes",
-    assets: RELEASE_ASSETS,
+    assets: {
+      ...RELEASE_ASSETS,
+      appIcon: "./assets/clever/t3-clever-1024.png",
+      iosIcon: "./assets/clever/t3-clever-1024.png",
+    },
   },
 } as const;
 
@@ -261,7 +266,8 @@ const config: ExpoConfig = {
     requireFullScreen: process.env.T3_SHOWCASE_CAPTURE_BUILD === "1",
     bundleIdentifier: iosBundleIdentifier,
     // Avoid Personal Team fallback: it cannot sign App Groups, Apple sign-in or push entitlements.
-    appleTeamId: "ARK85ZXQ4Z",
+    // A single-target build (personal-team mode) signed by our own Apple team.
+    appleTeamId: isIosPersonalTeamBuild ? (repoEnv.T3CODE_IOS_TEAM_ID ?? "ARK85ZXQ4Z") : "ARK85ZXQ4Z",
     associatedDomains: [
       `applinks:${variant.relyingParty}`,
       `webcredentials:${variant.relyingParty}`,
@@ -490,6 +496,7 @@ const config: ExpoConfig = {
     "./plugins/withAndroidTabletOrientation.cjs",
     "./plugins/withAndroidFreshLaunchIntent.cjs",
     ...(isIosPersonalTeamBuild ? ["./plugins/withoutIosPersonalTeamCapabilities.cjs"] : []),
+    ...(repoEnv.T3CODE_IOS_PROFILE_NAME ? ["./plugins/withFlipNinjaSigning.cjs"] : []),
   ],
   extra: {
     appVariant: APP_VARIANT,
